@@ -1,0 +1,21 @@
+{% extends 'campaigns/base.html' %}
+{% block title %}{{ campaign.name }}{% endblock %}
+{% block content %}
+    <a href="{% url 'campaign_list' %}">&larr; Back to list</a>
+    <div class="card" style="margin-top: 14px;">
+        <h2>{{ campaign.name }} <span class="badge badge-{{ campaign.status }}">{{ campaign.get_status_display }}</span></h2>
+        <div class="detail-row"><strong>Channel</strong><span>{{ campaign.get_channel_display }}</span></div>
+        <div class="detail-row"><strong>Budget</strong><span>₹{{ campaign.budget }}</span></div>
+        <div class="detail-row"><strong>Target Audience</strong><span>{{ campaign.target_audience|default:"—" }}</span></div>
+        <div class="detail-row"><strong>Start Date</strong><span>{{ campaign.start_date }}</span></div>
+        <div class="detail-row"><strong>End Date</strong><span>{{ campaign.end_date }}</span></div>
+        <div class="detail-row"><strong>Created By</strong><span>{{ campaign.created_by|default:"—" }}</span></div>
+        <div class="detail-row"><strong>Created At</strong><span>{{ campaign.created_at }}</span></div>
+        <p style="margin-top: 16px;">{{ campaign.description|linebreaks }}</p>
+
+        <div class="actions" style="margin-top: 18px;">
+            <a class="btn btn-primary" href="{% url 'campaign_update' campaign.pk %}">Edit</a>
+            <a class="btn btn-danger" href="{% url 'campaign_delete' campaign.pk %}">Delete</a>
+        </div>
+    </div>
+{% endblock %}

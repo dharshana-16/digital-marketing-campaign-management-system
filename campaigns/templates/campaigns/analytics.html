@@ -1,0 +1,48 @@
+{% extends 'campaigns/base.html' %}
+{% block title %}Analytics{% endblock %}
+{% block page_title %}Analytics{% endblock %}
+{% block content %}
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>Campaigns Created Over Time</h3>
+            <div style="height: 220px;"><canvas id="monthChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+            <h3>Budget by Channel</h3>
+            <div style="height: 220px;"><canvas id="channelChart2"></canvas></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top:0;">Top 5 Campaigns by Budget</h2>
+        {% if top_campaigns %}
+        <table>
+            <thead><tr><th>Name</th><th>Channel</th><th>Status</th><th>Budget</th></tr></thead>
+            <tbody>
+                {% for c in top_campaigns %}
+                <tr><td>{{ c.name }}</td><td>{{ c.get_channel_display }}</td><td>{{ c.get_status_display }}</td><td>₹{{ c.budget }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}<p>No campaigns yet.</p>{% endif %}
+    </div>
+
+    <script>
+        new Chart(document.getElementById('monthChart'), {
+            type: 'line',
+            data: {
+                labels: {{ month_labels_json|safe }},
+                datasets: [{ label: 'Campaigns Created', data: {{ month_data_json|safe }}, borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.2)', fill: true, tension: 0.3 }]
+            },
+            options: { maintainAspectRatio: false }
+        });
+        new Chart(document.getElementById('channelChart2'), {
+            type: 'doughnut',
+            data: {
+                labels: {{ channel_labels_json|safe }},
+                datasets: [{ data: {{ channel_data_json|safe }}, backgroundColor: ['#6366f1','#f472b6','#22c55e','#f59e0b','#3b82f6','#a855f7','#ef4444','#14b8a6','#eab308','#8b5cf6'] }]
+            },
+            options: { maintainAspectRatio: false }
+        });
+    </script>
+{% endblock %}

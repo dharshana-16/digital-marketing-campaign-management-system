@@ -1,0 +1,30 @@
+{% extends 'campaigns/base.html' %}
+{% block title %}Login{% endblock %}
+{% block body_class %}login-page{% endblock %}
+{% block content %}
+    <div class="login-wrapper">
+        <div class="login-intro">
+            <h1>Digital Marketing<br>Campaign Manager</h1>
+            <ul class="feature-list">
+                <li>📊 Manage campaigns across every channel</li>
+                <li>💰 Track budgets and spend in real time</li>
+                <li>📈 Visualize performance with live charts</li>
+                <li>🔒 Secure role-based access for your team</li>
+            </ul>
+        </div>
+        <div class="card login-box">
+            <div class="login-tabs">
+                <a href="{% url 'login' %}" class="active">Staff Login</a>
+                <a href="/admin/">Admin Login</a>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button class="btn btn-primary" type="submit">Login</button>
+            </form>
+            {% if form.errors %}
+                <p style="color: #dc2626; margin-top: 10px;">Invalid username or password.</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

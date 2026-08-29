@@ -1,0 +1,41 @@
+{% extends 'campaigns/base.html' %}
+{% block title %}Reports{% endblock %}
+{% block page_title %}Reports{% endblock %}
+{% block content %}
+    <div class="card">
+        <h2 style="margin-top:0;">Summary by Channel</h2>
+        <table>
+            <thead><tr><th>Channel</th><th>Campaigns</th><th>Total Budget</th></tr></thead>
+            <tbody>
+                {% for row in channel_summary %}
+                <tr><td>{{ row.name }}</td><td>{{ row.count }}</td><td>₹{{ row.total }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top:0;">Summary by Status</h2>
+        <table>
+            <thead><tr><th>Status</th><th>Campaigns</th><th>Total Budget</th></tr></thead>
+            <tbody>
+                {% for row in status_summary %}
+                <tr><td>{{ row.name }}</td><td>{{ row.count }}</td><td>₹{{ row.total }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top:0;">Full Campaign Report</h2>
+        <a class="btn btn-primary" href="{% url 'reports_csv' %}">⬇ Export as CSV</a>
+        <table style="margin-top:14px;">
+            <thead><tr><th>Name</th><th>Channel</th><th>Status</th><th>Budget</th><th>Start</th><th>End</th></tr></thead>
+            <tbody>
+                {% for c in campaigns %}
+                <tr><td>{{ c.name }}</td><td>{{ c.get_channel_display }}</td><td>{{ c.get_status_display }}</td><td>₹{{ c.budget }}</td><td>{{ c.start_date }}</td><td>{{ c.end_date }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'campaigns/base.html' %}
+{% block title %}Settings{% endblock %}
+{% block page_title %}Settings{% endblock %}
+{% block content %}
+    <div class="card">
+        <h2 style="margin-top:0;">Account</h2>
+        <p><strong>Username:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email|default:"Not set" }}</p>
+        <p><strong>Role:</strong> {% if user.is_superuser %}Administrator{% elif user.is_staff %}Staff{% else %}User{% endif %}</p>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top:0;">Change Password</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary" type="submit">Update Password</button>
+        </form>
+    </div>
+{% endblock %}

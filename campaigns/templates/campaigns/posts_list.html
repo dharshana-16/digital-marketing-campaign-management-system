@@ -1,0 +1,33 @@
+{% extends 'campaigns/base.html' %}
+{% block title %}Posts{% endblock %}
+{% block page_title %}Posts{% endblock %}
+{% block content %}
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 style="margin:0;">All Posts</h2>
+            <a class="btn btn-primary" href="{% url 'post_create' %}">+ New Post</a>
+        </div>
+        {% if posts %}
+        <table style="margin-top:14px;">
+            <thead><tr><th>Campaign</th><th>Platform</th><th>Caption</th><th>Scheduled</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+                {% for post in posts %}
+                <tr>
+                    <td>{{ post.campaign.name }}</td>
+                    <td>{{ post.get_platform_display }}</td>
+                    <td>{{ post.caption|truncatechars:40 }}</td>
+                    <td>{{ post.scheduled_date }}</td>
+                    <td><span class="badge badge-{{ post.status }}">{{ post.get_status_display }}</span></td>
+                    <td class="actions">
+                        <a class="btn btn-secondary" href="{% url 'post_update' post.pk %}">Edit</a>
+                        <a class="btn btn-danger" href="{% url 'post_delete' post.pk %}">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p style="margin-top:14px;">No posts yet. <a href="{% url 'post_create' %}">Create one</a>.</p>
+        {% endif %}
+    </div>
+{% endblock %}

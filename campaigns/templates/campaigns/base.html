@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Campaign Manager{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<div class="app-shell">
+    {% if user.is_authenticated %}
+    <aside class="sidebar">
+        <div class="sidebar-brand">📈 Campaign Manager</div>
+        <nav class="sidebar-nav">
+            <a href="{% url 'campaign_list' %}">🏠 Dashboard</a>
+            <a href="{% url 'analytics' %}">📊 Analytics</a>
+            <a href="{% url 'posts' %}">📝 Posts</a>
+            <a href="{% url 'messages' %}">✉️ Messages</a>
+            <a href="{% url 'reports' %}">📑 Reports</a>
+            <a href="{% url 'campaign_create' %}">➕ New Campaign</a>
+            <a href="{% url 'settings' %}">⚙️ Settings</a>
+            {% if user.is_staff %}<a href="/admin/">🛠️ Admin</a>{% endif %}
+        </nav>
+        <form method="post" action="{% url 'logout' %}" class="sidebar-logout">
+            {% csrf_token %}
+            <button type="submit">🚪 Logout</button>
+        </form>
+    </aside>
+    {% endif %}
+    <div class="main-area">
+        {% if user.is_authenticated %}
+        <header class="topbar">
+            <div>{% block page_title %}Dashboard{% endblock %}</div>
+            <div>Hello, {{ user.username }}</div>
+        </header>
+        {% endif %}
+        <main class="main-content{% if not user.is_authenticated %} container{% endif %}">
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+                </ul>
+            {% endif %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</div>
+</body>
+</html>
